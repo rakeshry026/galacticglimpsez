@@ -39,7 +39,7 @@ nav ul a:hover,nav a[aria-current]{color:var(--star)}
 .behind img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px}
 .jc{display:block;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none}.jc:hover{border-color:var(--accent)}.jc h3{margin:6px 0}.jc p{font-size:.95rem;color:var(--mute)}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 30px}.chips a{padding:8px 16px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--mute);font:600 .72rem var(--sans);letter-spacing:.12em;text-transform:uppercase}.chips a[aria-current]{border-color:var(--accent);color:var(--accent)}
-.page{padding:56px 0 24px}.page h1{margin-bottom:12px}.page h2{font-size:1.9rem;margin:44px 0 14px;padding-top:28px;border-top:1px solid var(--line)}.page h2:first-of-type{border:0;padding-top:0;margin-top:30px}
+.page{padding-top:56px;padding-bottom:24px}@media(max-width:700px){.page{padding-top:36px}}.page h1{margin-bottom:12px}.page h2{font-size:1.9rem;margin:44px 0 14px;padding-top:28px;border-top:1px solid var(--line)}.page h2:first-of-type{border:0;padding-top:0;margin-top:30px}
 .page small{color:var(--mute)}.art p{margin:0 0 1.15rem;font-size:1.05rem;max-width:68ch}.art img{width:100%;border-radius:12px;margin:20px 0}
 .post{display:grid;grid-template-columns:260px 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none}.post img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.post h3{margin:4px 0}
 .res{display:block;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}.res:hover h3{color:var(--accent)}
@@ -82,7 +82,7 @@ label{display:grid;gap:4px;font-size:.88rem;color:var(--mute)}input,select,texta
 #adm summary{cursor:pointer;font:1.3rem var(--serif);margin-bottom:12px}#adm details{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:8px;display:grid;gap:12px;max-width:560px}#adm button:disabled{opacity:.4;cursor:not-allowed}#adm fieldset{max-width:640px}
 @media(max-width:700px){.ev,.post{grid-template-columns:1fr}.hero{padding-top:16px}.himg img{aspect-ratio:4/3}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head>
+fieldset,#adm details{min-width:0}input,select,textarea{max-width:100%;min-width:0;width:100%}input[type=checkbox]{width:auto}.alist li{flex-wrap:wrap}.tabs button{padding:8px 12px}</style></head>
 <body><header id="hdr"></header><main id="app"><noscript><p style="padding:40px">Please enable JavaScript to view this site.</p></noscript></main><footer id="ftr"></footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure></div>
 <div id="gm" role="dialog" aria-modal="true" aria-labelledby="gmt"><div class="gmp"><button class="gmx" aria-label="Close">×</button><div id="gmc"></div></div></div>
