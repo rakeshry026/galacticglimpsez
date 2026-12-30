@@ -82,7 +82,20 @@ label{display:grid;gap:4px;font-size:.88rem;color:var(--mute)}input,select,texta
 #adm summary{cursor:pointer;font:1.3rem var(--serif);margin-bottom:12px}#adm details{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:8px;display:grid;gap:12px;max-width:560px}#adm button:disabled{opacity:.4;cursor:not-allowed}#adm fieldset{max-width:640px}
 @media(max-width:700px){.ev,.post{grid-template-columns:1fr}.hero{padding-top:16px}.himg img{aspect-ratio:4/3}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-fieldset,#adm details{min-width:0}input,select,textarea{max-width:100%;min-width:0;width:100%}input[type=checkbox]{width:auto}.alist li{flex-wrap:wrap}.tabs button{padding:8px 12px}</style></head>
+fieldset,#adm details{min-width:0}input,select,textarea{max-width:100%;min-width:0;width:100%}input[type=checkbox]{width:auto}.alist li{flex-wrap:wrap}.tabs button{padding:8px 12px}section[id],article[id]{scroll-margin-top:84px}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:22px}
+.gc{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:22px}.gc h3{margin-bottom:12px}
+.gi{margin:0 0 12px}.gi strong{font-weight:600}.gi span{color:var(--mute);font-size:.9rem}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.pill{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.9rem;color:var(--star)}
+.fimg img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:14px}
+.feat{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:22px}.feat h3{margin-bottom:6px}.feat p{margin-bottom:12px}
+.gearpage .xp h3{margin:4px 0}.gearpage section{margin-top:8px}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 6px}.frm .full{grid-column:1/-1}form#cf{max-width:780px}
+.fmsg{margin-top:12px;color:var(--accent);max-width:60ch}
+button.xp{text-align:left;color:inherit;font:inherit;cursor:pointer;width:100%}button.xp:hover{border-color:var(--accent)}.topics{margin:28px 0 8px}
+.contactpage .gi a{color:var(--accent)}
+@media(max-width:700px){.frm{grid-template-columns:1fr}}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}.xp,.jc,.gc{min-width:0}.feat{align-self:start}</style></head>
 <body><header id="hdr"></header><main id="app"><noscript><p style="padding:40px">Please enable JavaScript to view this site.</p></noscript></main><footer id="ftr"></footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure></div>
 <div id="gm" role="dialog" aria-modal="true" aria-labelledby="gmt"><div class="gmp"><button class="gmx" aria-label="Close">×</button><div id="gmc"></div></div></div>
@@ -104,7 +117,21 @@ const S={
  aboutShort:"I'm Mohammed Adnan, an astrophotographer and astronomy educator. Explore my work and learn about the universe through the images I capture.",
  shopEnabled:false, bwHover:false, currency:"₹",
  email:"", phone:"", whatsapp:"", formAction:"",
- social:{instagram:"",astrobin:"",youtube:"",facebook:""},
+ social:{instagram:"",astrobin:"",flickr:"",linkedin:"",youtube:"",facebook:""},   // paste full profile links; cards appear on the Contact page once a link is added
+ socialInfo:{instagram:"Latest photographs, reels and imaging stories",astrobin:"Detailed astrophotography and acquisition information",flickr:"Photographic collections and albums",linkedin:"Professional experience and astronomy networking"},
+ role:"Astrophotographer & Astronomy Educator", location:"Telangana, India",
+ contactSub:"Connecting through curiosity, creativity and the cosmos.",
+ contactIntro:["Whether you're interested in astrophotography, astronomy education, collaborative projects or simply exploring the wonders of the night sky, I'd love to hear from you.","I'm open to conversations, creative collaborations, astronomy outreach opportunities and sharing knowledge with fellow enthusiasts. Feel free to get in touch using the form below or connect with me through my social platforms."],
+ contactTopics:[
+  {title:"Astrophotography",desc:"Image enquiries, licensing, imaging projects and photography collaborations.",enq:"Astrophotography"},
+  {title:"Stargazing & Experiences",desc:"Enquiries about guided observations, stargazing sessions and workshops.",enq:"Stargazing sessions"},
+  {title:"Astronomy Education",desc:"School programmes, educational workshops and public astronomy outreach.",enq:"Astronomy education"},
+  {title:"Collaborations",desc:"Creative projects, astronomy communities, institutions and professional opportunities.",enq:"Collaborations"}
+ ],
+ contactFormIntro:"Tell me a little about what you have in mind.",
+ enquiryTypes:["Astrophotography","Astronomy education","Stargazing sessions","Workshops","Collaborations","Image licensing","General enquiry"],
+ workTitle:"Let's Work Together Under the Stars",
+ workText:["I'm interested in connecting with fellow astrophotographers, astronomy enthusiasts, educational institutions, observatories and organisations working towards making astronomy more accessible.","Whether it's a collaborative imaging project, an astronomy outreach initiative, an educational programme or an opportunity to explore dark skies together, I'm always interested in discovering new possibilities."],
  orderNote:"Send your order request and you will receive confirmation and payment details.",
  selected:["Andromeda_final.jpg","M_45.jpg","Geminids_meteorshower.jpg","IMG_3430.jpg"],
 
@@ -129,13 +156,35 @@ const S={
  gearImage:"M_45.jpg",
  gearIntro:["My astrophotography combines camera-based imaging, tracking equipment and careful image processing to explore the night sky. Every setup depends on the target, observing conditions and the kind of image I'm trying to create.",
             "From wide-field nightscapes to tracked deep-sky imaging, explore the equipment and techniques behind my work."],
- /* Gear groups fill the Gear page: {title:"Cameras & Sensors",items:[{name:"Camera model",desc:"Sensor, how it is used"}]} */
- gear:[{title:"Cameras & Sensors",items:[]},{title:"Telescopes & Lenses",items:[]},{title:"Mounts & Trackers",items:[]},{title:"Software & Processing",items:[]},{title:"Accessories",items:[]}],
+ gearSub:"From collecting ancient light to revealing the unseen.",
+ gearPageIntro:["Astrophotography is not simply about the equipment we use, but how we understand its capabilities and make the most of it.","From portable camera-based imaging systems to advanced telescopes, each setup offers a different way to explore the universe. Here, I share the equipment, imaging configurations and processing tools behind my astrophotography and astronomical observations."],
+ equipmentIntro:"The tools I use to explore and photograph the night sky.",
+ gear:[
+  {title:"Cameras",items:[{name:"Sony α6000",desc:"Mirrorless camera"},{name:"iPhone 14",desc:"Mobile astrophotography"}]},
+  {title:"Lenses & Optics",items:[{name:"Tamron 70-180mm f/2.8 G2",desc:"Telephoto zoom lens"},{name:"Sony 16-50mm",desc:"Wide-field imaging"}]},
+  {title:"Tracking & Mounting",items:[{name:"AstroTrac TT320X-AG",desc:"Equatorial star tracker"},{name:"Sky-Watcher Wedge",desc:"Polar alignment"},{name:"Adofys Tripod",desc:"Equipment support"}]},
+  {title:"Telescopes",items:[{name:"Celestron AstroMaster 130EQ",desc:"Visual astronomy"}]}
+ ],
+ setupsIntro:"Different targets require different approaches. Explore the configurations I use for imaging and observation.",
+ /* photo: optional file name of a picture of the rig; the picture area stays hidden until one is added */
+ setups:[{title:"Deep-Sky Imaging",desc:"Camera and telephoto lens on a star tracker.",photo:""},{title:"Wide-Field Imaging",desc:"Camera on a tripod or tracker at a nightscape location.",photo:""},{title:"Visual Astronomy",desc:"Telescope and observing setup.",photo:""},{title:"Mobile Astrophotography",desc:"Phone with supporting accessories.",photo:""}],
+ workedIntro:"Throughout my astrophotography and astronomy education journey, I have had opportunities to work with different optical systems and imaging instruments.",
+ worked:[{name:"Celestron 8SE"},{name:"Celestron CPC 8-inch"},{name:"Celestron 11-inch EdgeHD"},{name:"William Optics RedCat 51"},{name:"Coronado Solar Telescope"},{name:"ZWO ASI178MC"},{name:"Canon EOS 1500D"}],
+ featuresIntro:"Exploring the connection between the instruments, the light collected and the final photograph.",
+ /* photo = file name of a photo listed under photos (links both ways); leave empty until the picture exists */
+ features:[
+  {title:"Andromeda Galaxy | M31",photo:"Andromeda_final.jpg",specs:[["Camera","Canon 1500D"],["Optics","200mm f/5.6"],["Tracker","AstroTrac TT320X-AG"],["Integration","Approx. 3h 30m"]],processing:"Sirilic, Siril, Photoshop, Affinity Photo and PixInsight"},
+  {title:"Orion Nebula | M42",photo:"",specs:[["Camera","Sony α6000"],["Telescope","Celestron 8SE"],["Integration","Approx. 35-40 minutes"],["Location","Uttarakhand, India"]],processing:"Siril, PixInsight, Photoshop, StarNet++ and GraXpert"}
+ ],
+ outreachText:"Beyond astrophotography, I work with astronomical instruments to bring the night sky closer to students, enthusiasts and the general public. Through practical observations and educational experiences, I aim to encourage curiosity and a deeper understanding of the universe.",
+ toolkitSub:"From photons to photographs.",
+ toolkitText:"Capturing light is only the beginning. Calibration, stacking and careful image processing reveal the faint structures hidden within the collected data.",
+ tools:[{name:"Siril"},{name:"Sirilic"},{name:"PixInsight"},{name:"Adobe Photoshop"},{name:"Affinity Photo"},{name:"GraXpert"},{name:"StarNet++"},{name:"DeepSkyStacker"},{name:"RegiStax"},{name:"Stellarium"}],
 
  categories:[{id:"deep-sky",title:"Deep Sky"},{id:"nightscapes",title:"Nightscapes"},{id:"solar-lunar",title:"Solar & Lunar"},{id:"timelapses",title:"Timelapses"}],
  photos:[
   // Optional per photo: details (exposure story), camera, optics, tracker, exposure, equipment, location, date, price
-  {cat:"deep-sky",src:"Andromeda_final.jpg",title:"Andromeda Galaxy",info:"Spiral galaxy about 2.5 million light-years away",details:"The Andromeda Galaxy (M31) is the closest large spiral galaxy to the Milky Way and holds an estimated one trillion stars. Small companion galaxies can be seen near its bright disc."},
+  {cat:"deep-sky",src:"Andromeda_final.jpg",title:"Andromeda Galaxy",info:"Spiral galaxy about 2.5 million light-years away",camera:"Canon 1500D",optics:"200mm f/5.6",tracker:"AstroTrac TT320X-AG",exposure:"Approx. 3h 30m integration",processing:"Sirilic, Siril, Photoshop, Affinity Photo and PixInsight",details:"The Andromeda Galaxy (M31) is the closest large spiral galaxy to the Milky Way and holds an estimated one trillion stars. Small companion galaxies can be seen near its bright disc."},
   {cat:"deep-sky",src:"M_45.jpg",title:"The Pleiades",info:"Open star cluster in Taurus",details:"The Pleiades, also called the Seven Sisters and known in India as Krittika, is a cluster of hot young blue stars roughly 440 light-years away. The blue haze around the brightest stars is starlight reflected by drifting dust."},
   {cat:"deep-sky",src:"M_31.jpg",title:"Andromeda Galaxy, close view",info:"Spiral galaxy about 2.5 million light-years away",details:"A closer view of M31 showing the glowing core and the dark dust lanes running through its spiral arms. Its light has travelled about 2.5 million years to reach us, so we see it as it was then."},
   {cat:"deep-sky",src:"IMG_3246.jpg",title:"The Pleiades and surrounding stars",info:"Open star cluster in Taurus",details:"A wider frame around the Pleiades, placing the cluster and its faint blue nebulosity inside the rich star field of Taurus."},
@@ -187,7 +236,7 @@ const navCount=()=>{const e=$("#cc");if(e)e.textContent=count()};
 /* ---- frame ---- */
 const NAV=[["portfolio","Portfolio","#/portfolio"],["blog","Journal","#/blog"],["resources","Learn","#/resources"],["gear","Gear","#/gear"],["events","Experiences","#/events"],["about","About","#/about"],["contact","Contact","#/contact"]];
 $("#hdr").innerHTML=`<nav class="wrap" aria-label="Main"><a class="logo" href="#/"><img src="${LOGO}" alt="" width="28" height="28">${esc(S.name)}</a><button id="mb" aria-label="Menu" aria-expanded="false" aria-controls="nl">${HAM}</button><ul id="nl">${NAV.map(n=>`<li><a data-r="${n[0]}" href="${n[2]}">${esc(n[1])}</a></li>`).join("")}${SHOP()?'<li><a data-r="cart" href="#/cart">Cart (<span id="cc">0</span>)</a></li>':""}</ul></nav>`;
-const SN={astrobin:"AstroBin"};
+const SN={astrobin:"AstroBin",linkedin:"LinkedIn"};
 const soc=Object.entries(S.social||{}).filter(e=>e[1]).map(([k,v])=>`<a href="${esc(v)}" rel="noopener">${SN[k]||k[0].toUpperCase()+k.slice(1)}</a>`).join("");
 $("#ftr").innerHTML=`<div class="wrap"><span>${esc(S.name)} · © ${new Date().getFullYear()} ${esc(S.owner)}</span><span>${S.email?`<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`:""}${soc}</span></div>`;
 const today=()=>new Date().toISOString().slice(0,10);
@@ -216,8 +265,17 @@ const views={
   return `<div class="wrap page"><h1>Journal</h1><p>${esc(S.journalIntro)}</p>${P.length?P.map(b=>`<a class="post" href="#/blog/${esc(b.id)}">${b.cover?img(b.cover,b.title,{t:1}):"<span></span>"}<div><p class="up">${esc(b.tag||"Journal")} · ${fdate(b.date)}</p><h3>${esc(b.title)}</h3><p>${esc(b.summary)}</p></div></a>`).join(""):"<p style='margin-top:28px'>The first imaging stories are on their way. Check back soon.</p>"}</div>`},
  resources(){T="Learn – "+S.name;const R=S.resources||[],types=[...new Set(R.map(r=>r.type||"Resources"))];
   return `<div class="wrap page"><h1>Learn</h1><p>${esc(S.learnIntro)}</p>${types.map(t=>`<h2>${esc(t)}</h2>${R.filter(r=>(r.type||"Resources")===t).map(r=>`<a class="res" href="${esc(r.link)}" target="_blank" rel="noopener"><h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p></a>`).join("")}`).join("")}</div>`},
- gear(){T="Gear – "+S.name;const G=(S.gear||[]).filter(g=>g.items&&g.items.length);
-  return `<div class="wrap page about"><h1>Gear</h1>${(S.gearIntro||[]).map(p=>`<p>${esc(p)}</p>`).join("")}${G.length?G.map(g=>`<h2>${esc(g.title)}</h2><dl>${g.items.map(i=>`<dt>${esc(i.name)}</dt><dd>${esc(i.desc)}</dd>`).join("")}</dl>`).join(""):"<p class='pr' style='margin-top:28px'>The complete list of cameras, sensors, optics and mounts is being added.</p>"}</div>`},
+ gear(a){T="Gear – "+S.name;const G=(S.gear||[]).filter(g=>g.items&&g.items.length),pill=x=>`<span class="pill">${esc(x)}</span>`;
+  const fe=(S.features||[]).map((f,i)=>{const pi=S.photos.findIndex(p=>p.src===f.photo);return `<article class="feat" id="gf${i}">${f.photo?`<div class="fimg">${img(f.photo,f.title,{t:1})}</div>`:""}<h3>${esc(f.title)}</h3><dl class="specs">${(f.specs||[]).map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join("")}</dl>${f.processing?`<p><span class="up">Processing</span><br>${esc(f.processing)}</p>`:""}${pi>=0?`<button class="more open" data-i="${pi}">Explore image story →</button>`:f.link?`<a class="more" href="${esc(f.link)}">Explore image story →</a>`:""}</article>`}).join("");
+  const su=(S.setups||[]).map(x=>`<div class="xp">${x.photo?`<div class="fimg">${img(x.photo,x.title,{t:1})}</div>`:""}<h3>${esc(x.title)}</h3>${x.desc?`<p>${esc(x.desc)}</p>`:""}</div>`).join("");
+  return `<div class="wrap page gearpage"><p class="up">Gear · ${esc(S.owner)}</p><h1>The Equipment Behind the Images</h1><p class="sub2">${esc(S.gearSub)}</p>${(S.gearPageIntro||[]).map(p=>`<p>${esc(p)}</p>`).join("")}
+<div class="chips"><a href="#/gear/equipment">My Equipment</a><a href="#/gear/setups">Field Setups</a><a href="#/gear/imaging">Equipment to Image</a><a href="#/gear/toolkit">Processing Toolkit</a></div>
+<section id="equipment"><h2>My Equipment</h2><p>${esc(S.equipmentIntro)}</p>${G.length?`<div class="gcards">${G.map(g=>`<div class="gc"><h3 class="up">${esc(g.title)}</h3>${g.items.map(i=>`<p class="gi"><strong>${esc(i.name)}</strong><br><span>${esc(i.desc)}</span></p>`).join("")}</div>`).join("")}</div>`:"<p class='pr'>The equipment list is being added.</p>"}</section>
+${su?`<section id="setups"><h2>My Field Setups</h2><p>${esc(S.setupsIntro)}</p><div class="g2" style="margin-top:22px">${su}</div></section>`:""}
+${(S.worked||[]).length?`<section id="worked"><h2>Equipment I've Worked With</h2><p>${esc(S.workedIntro)}</p><div class="pills">${S.worked.map(x=>pill(x.name)).join("")}</div></section>`:""}
+${fe?`<section id="imaging"><h2>From Equipment to Image</h2><p>${esc(S.featuresIntro)}</p><div class="g2" style="margin-top:22px">${fe}</div></section>`:""}
+<section id="outreach"><div class="gearbox"><h2>Astronomy Beyond the Camera</h2><p>${esc(S.outreachText)}</p><a class="cta" href="#/events">Explore astronomy experiences →</a></div></section>
+${(S.tools||[]).length?`<section id="toolkit"><h2>Processing Toolkit</h2><p class="sub2" style="margin:0 0 10px">${esc(S.toolkitSub)}</p><p>${esc(S.toolkitText)}</p><div class="pills">${S.tools.map(x=>pill(x.name)).join("")}</div></section>`:""}</div>`},
  events(){T="Experiences – "+S.name;
   const ev=e=>{const d=new Date(e.date+"T00:00");return `<article class="ev">${e.poster?`<img src="${esc(e.poster)}" alt="">`:`<div class="date"><b>${d.getDate()}</b>${d.toLocaleString("en",{month:"short",year:"numeric"})}</div>`}<div><h3>${esc(e.title)}</h3><small>${esc(e.place)}${e.price?" · "+esc(e.price):""}</small><p>${esc(e.desc)}</p>${e.link?`<a class="btn" href="${esc(e.link)}" rel="noopener">Details and booking</a>`:""}</div></article>`};
   const up=S.events.filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)),past=S.events.filter(e=>e.date<today()).sort((a,b)=>b.date.localeCompare(a.date));
@@ -226,9 +284,15 @@ const views={
   const txt=S.about.map(s=>`${s.h?`<h2>${esc(s.h)}</h2>`:""}${s.p.map(p=>`<p>${esc(p)}</p>`).join("")}`).join("")+`<p class="sign">${esc(S.aboutSign)}</p>`;
   const side=`<aside class="abside"><div class="gbimg">${img(S.gearImage,"Equipment behind my images",{t:1})}</div><div class="gearbox"><span class="gicon">${ICON}</span><h2>The Equipment Behind My Images</h2>${(S.gearIntro||[]).map(p=>`<p>${esc(p)}</p>`).join("")}<button class="btn" data-gm="1">Explore My Gear &amp; Technical Setup</button></div></aside>`;
   return `<div class="wrap page about"><h1>About</h1><p class="sub2">${esc(S.aboutSub)}</p><div class="abt"><div>${txt}</div>${side}</div></div>`},
- contact(){T="Contact – "+S.name;const d=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
-  const form=S.formAction||S.email?`<form id="cf"${S.formAction?` action="${esc(S.formAction)}" method="post"`:""}><label>Name<input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="btn" type="submit">Send message</button></form>`:"<p style='margin:24px 0'>Contact details will be added soon.</p>";
-  return `<div class="wrap page"><h1>Contact</h1><p>Questions about the work, sessions or collaborations? Send a message.</p>${form}<dl>${d("Email",S.email)}${d("Phone",S.phone)}${S.whatsapp?`<dt>WhatsApp</dt><dd><a href="https://wa.me/${String(S.whatsapp).replace(/\D/g,"")}">Chat on WhatsApp</a></dd>`:""}</dl></div>`},
+ contact(){T="Contact – "+S.name;const pill=x=>`<span class="pill">${esc(x)}</span>`,soc=[["instagram"],["astrobin"],["flickr"],["linkedin"]].filter(x=>(S.social||{})[x[0]]);
+  const dd=(k,v)=>v?`<p class="gi"><strong>${k}</strong><br><span>${v}</span></p>`:"";
+  const form=`<form id="cf"${S.formAction?` action="${esc(S.formAction)}" method="post"`:""}><div class="frm"><label>Full name *<input name="name" required autocomplete="name" placeholder="Your name"></label><label>Email address *<input name="email" type="email" required autocomplete="email" placeholder="Your email address"></label><label>Organisation / Institution (optional)<input name="organisation" autocomplete="organization" placeholder="School, company or organisation"></label><label>Nature of enquiry *<select name="enquiry" id="enq" required><option value="">Select enquiry type</option>${(S.enquiryTypes||[]).map(x=>`<option>${esc(x)}</option>`).join("")}</select></label><label class="full">Message *<textarea name="message" rows="6" required placeholder="Tell me about your enquiry..."></textarea></label></div><button class="btn" type="submit">Send Message</button><p class="fmsg" role="status"></p></form>`;
+  return `<div class="wrap page contactpage"><p class="up">Contact · ${esc(S.owner)}</p><h1>Let's Connect</h1><p class="sub2">${esc(S.contactSub)}</p>${(S.contactIntro||[]).map(p=>`<p>${esc(p)}</p>`).join("")}
+<div class="cg topics">${(S.contactTopics||[]).map(t=>`<button class="xp topic" data-enq="${esc(t.enq)}"><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p></button>`).join("")}</div>
+<section id="cform"><h2>Get in Touch</h2><p>${esc(S.contactFormIntro)}</p>${form}</section>
+<section id="direct"><div class="g2"><div class="gc"><h3 class="up">Direct Contact</h3><p class="gi"><strong>${esc(S.owner)}</strong><br><span>${esc(S.role)}</span></p>${dd("Location",esc(S.location))}${dd("Email",S.email?`<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`:"")}${dd("Phone",esc(S.phone))}${dd("WhatsApp",S.whatsapp?`<a href="https://wa.me/${String(S.whatsapp).replace(/\D/g,"")}">Chat on WhatsApp</a>`:"")}</div><div class="gc"><h3 class="up">Enquiry Types</h3><div class="pills" style="margin-top:6px">${(S.enquiryTypes||[]).map(pill).join("")}</div></div></div></section>
+${soc.length?`<section><h2>Find Me Across the Web</h2><div class="cg">${soc.map(([k])=>`<a class="jc" href="${esc(S.social[k])}" target="_blank" rel="noopener"><span class="up">${SN[k]||k}</span><p>${esc((S.socialInfo||{})[k])}</p></a>`).join("")}</div></section>`:""}
+<section><h2>${esc(S.workTitle)}</h2>${(S.workText||[]).map(p=>`<p>${esc(p)}</p>`).join("")}<button class="cta" data-enq="Collaborations">Start a conversation →</button></section></div>`},
  cart(){if(!SHOP()){location.hash="#/";return ""}T="Shop & Cart – "+S.name;const all=items(),inC=all.filter(x=>cart[x.id]),tot=inC.reduce((a,x)=>a+x.price*cart[x.id],0);
   const shop=all.length?`<div class="g3 shop">${all.map(x=>`<div class="item">${x.src?img(x.src,x.title,{t:1}):""}<h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><p class="pr">${money(x.price)}</p><button class="btn" data-add="${esc(x.id)}">Add to cart</button></div>`).join("")}</div>`:"<p>Prints and products will be listed here soon.</p>";
   const wa=S.whatsapp?`<a class="btn" href="https://wa.me/${String(S.whatsapp).replace(/\D/g,"")}?text=${encodeURIComponent(order())}">Order on WhatsApp</a>`:"",em=S.email?`<a class="btn" href="mailto:${esc(S.email)}?subject=${encodeURIComponent("Order request")}&body=${encodeURIComponent(order())}">Order by email</a>`:"";
@@ -242,14 +306,19 @@ try{CFG=JSON.parse(localStorage.getItem("gg_admin")||"{}")}catch(e){}
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"item";
 const fname=n=>n.replace(/\.[^.]+$/,"").replace(/[^\w-]+/g,"_")+".jpg";
 const SC={
- photos:{l:"Photos",a:"photos",t:p=>p.title,f:[["src","Photo file","file",1],["title","Title","text",1],["cat","Category","cat",1],["info","Short caption","text"],["details","Exposure story / description","area"],["camera","Camera","text"],["optics","Optics (telescope or lens)","text"],["tracker","Tracker / mount","text"],["exposure","Exposure details","text"],["equipment","Other equipment","text"],["location","Location","text"],["date","Date","date"],["price","Print price (only used when the shop is switched on)","number"],["selected","Show in Selected Photographs (home page)","check"]]},
+ photos:{l:"Photos",a:"photos",t:p=>p.title,f:[["src","Photo file","file",1],["title","Title","text",1],["cat","Category","cat",1],["info","Short caption","text"],["details","Exposure story / description","area"],["camera","Camera","text"],["optics","Optics (telescope or lens)","text"],["tracker","Tracker / mount","text"],["exposure","Exposure details","text"],["processing","Processing software","text"],["equipment","Other equipment","text"],["location","Location","text"],["date","Date","date"],["price","Print price (only used when the shop is switched on)","number"],["selected","Show in Selected Photographs (home page)","check"]]},
  blogs:{l:"Blogs",a:"blogs",t:b=>b.title,f:[["title","Title","text",1],["date","Date","date"],["tag","Label (e.g. Session report, Field report)","text"],["summary","Short summary","text"],["cover","Cover photo (optional)","file"],["body","Article text (blank line between paragraphs)","paras"]]},
  resources:{l:"Resources",a:"resources",t:r=>r.type+": "+r.title,f:[["type","Group (e.g. Tools, Tutorials, Downloads)","text",1],["title","Title","text",1],["link","Link (https://...)","url",1],["desc","Description","area"]]},
  events:{l:"Sessions & events",a:"events",t:e=>(e.date||"")+"  "+e.title,f:[["title","Title","text",1],["date","Date","date",1],["place","Place","text"],["price","Price","text"],["link","Booking link","url"],["poster","Poster (optional)","file"],["desc","Description","area"]]},
  experiences:{l:"Experiences",a:"experiences",t:x=>x.title,f:[["title","Title (e.g. Workshops)","text",1],["status","Status (e.g. Coming soon)","text"],["desc","Description","area"]]},
+ topics:{l:"Contact topics",a:"contactTopics",t:x=>x.title,f:[["title","Title","text",1],["desc","Description","area"],["enq","Enquiry type it selects in the form","text"]]},
+ setups:{l:"Field setups",a:"setups",t:x=>x.title,f:[["title","Setup name","text",1],["desc","Short description","area"],["photo","Photo of the rig (optional)","file"]]},
+ worked:{l:"Worked with",a:"worked",t:x=>x.name,f:[["name","Equipment name","text",1]]},
+ features:{l:"Equipment to image",a:"features",t:x=>x.title,f:[["title","Title (e.g. Orion Nebula | M42)","text",1],["photo","File name of the photo (optional, must be in Photos)","text"],["specs","Details, one per line as  Label: value","specs"],["processing","Processing software","text"],["link","Link for 'Explore image story' (optional)","url"]]},
+ tools:{l:"Software toolkit",a:"tools",t:x=>x.name,f:[["name","Software name","text",1]]},
  products:{l:"Shop",a:"products",t:p=>p.title+" · "+money(p.price),f:[["title","Product name","text",1],["price","Price (number)","number",1],["src","Product photo (optional)","file"],["desc","Description","text"]]}
 };
-const SET=[["tagline","Home headline"],["heroText","Home sub-line"],["hero","Home hero photo (file name)"],["selectedIntro","Selected Photographs sub-line"],["behindImage","Behind the Image photo (file name)"],["behindText","Behind the Image text"],["aboutShort","Home page About the Photographer text"],["email","Email"],["phone","Phone"],["whatsapp","WhatsApp (country code, digits only)"],["formAction","Contact form web address (optional)"],["orderNote","Cart note"],["aboutSub","About page sub-heading"],["aboutSign","About page sign-off"]];
+const SET=[["tagline","Home headline"],["heroText","Home sub-line"],["hero","Home hero photo (file name)"],["selectedIntro","Selected Photographs sub-line"],["behindImage","Behind the Image photo (file name)"],["behindText","Behind the Image text"],["aboutShort","Home page About the Photographer text"],["role","Role line (Contact page)"],["location","Location (Contact page)"],["contactSub","Contact: tagline"],["contactFormIntro","Contact: form intro"],["workTitle","Contact: closing heading"],["email","Email"],["phone","Phone"],["whatsapp","WhatsApp (country code, digits only)"],["formAction","Contact form web address (optional)"],["orderNote","Cart note"],["gearSub","Gear page tagline"],["equipmentIntro","Gear: My Equipment intro"],["setupsIntro","Gear: Field Setups intro"],["workedIntro","Gear: Equipment Worked With intro"],["featuresIntro","Gear: Equipment to Image intro"],["outreachText","Gear: Astronomy Beyond the Camera text"],["toolkitSub","Gear: Toolkit tagline"],["toolkitText","Gear: Toolkit text"],["aboutSub","About page sub-heading"],["aboutSign","About page sign-off"]];
 const aboutToText=a=>(a||[]).map(s=>(s.h?"## "+s.h+"\n\n":"")+s.p.join("\n\n")).join("\n\n");
 const textToAbout=t=>{const o=[];let c={p:[]};t.split(/\n{2,}/).forEach(x=>{x=x.trim();if(!x)return;if(x.startsWith("## ")){if(c.p.length||c.h)o.push(c);c={h:x.slice(3).trim(),p:[]}}else c.p.push(x)});if(c.p.length||c.h)o.push(c);return o};
 const b64=async blob=>{const u=new Uint8Array(await blob.arrayBuffer());let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
@@ -261,6 +330,7 @@ function fld(f,v){const [k,l,t,req]=f,id="f-"+k,r=req&&t!=="file"?" required":""
  if(t==="area")return `<label>${l}<textarea id="${id}" rows="3">${esc(v)}</textarea></label>`;
  if(t==="paras")return `<label>${l}<textarea id="${id}" rows="8">${esc((v||[]).join("\n\n"))}</textarea></label>`;
  if(t==="file")return `<label>${l}${v?` (current: ${esc(v)})`:""}<input id="${id}" type="file" accept="image/*"></label>`;
+ if(t==="specs")return `<label>${l}<textarea id="${id}" rows="6">${esc((v||[]).map(x=>x[0]+": "+x[1]).join("\n"))}</textarea></label>`;
  if(t==="check")return `<label class="chk"><input id="${id}" type="checkbox"${v?" checked":""}> ${l}</label>`;
  if(t==="cat")return `<label>${l}<select id="${id}">${D.categories.map(c=>`<option value="${esc(c.id)}"${c.id===v?" selected":""}>${esc(c.title)}</option>`).join("")}<option value="__new">+ New category…</option></select></label><label>New category name (only if you chose "+ New category")<input id="f-newcat"></label>`;
  return `<label>${l}<input id="${id}" type="${t==="number"?"number":t==="url"?"url":t==="date"?"date":"text"}" value="${esc(v)}"${r}></label>`}
@@ -268,6 +338,7 @@ async function saveItem(){const sc=SC[TAB],arr=D[sc.a],old=EDIT>=0?arr[EDIT]:nul
  for(const f of sc.f){const [k,,t,req]=f,el=document.getElementById("f-"+k);if(!el)continue;
   if(t==="file"){const file=el.files[0];if(file){const fn=fname(file.name);FILES[fn]=await b64(await prep(file,2560));FILES["thumb_"+fn]=await b64(await prep(file,1000));o[k]=fn}else if(req&&!o[k])return note("Please choose a photo file.")}
   else if(t==="check")inL=el.checked;
+  else if(t==="specs")o[k]=el.value.split("\n").map(l=>{const i=l.indexOf(":");return i>0?[l.slice(0,i).trim(),l.slice(i+1).trim()]:null}).filter(x=>x&&x[0]&&x[1]);
   else if(t==="paras")o[k]=el.value.split(/\n{2,}/).map(s=>s.trim()).filter(Boolean);
   else if(t==="number"){if(el.value==="")delete o[k];else o[k]=+el.value}
   else if(t==="cat"){let v=el.value;if(v==="__new"){const n=val("f-newcat");if(!n)return note("Type the new category name.");v=slug(n);if(!D.categories.find(c=>c.id===v))D.categories.push({id:v,title:n})}o[k]=v}
@@ -286,10 +357,14 @@ function admRender(){const el=document.getElementById("adm-body");if(!el)return;
  else if(TAB==="gear"){const G=D.gear||(D.gear=[]);
   body=`<ul class="alist">${G.map((g,gi)=>g.items.map((it,i)=>`<li><span>${esc(g.title)}: ${esc(it.name)}</span><span><button data-a="gdel" data-g="${gi}" data-i="${i}">Delete</button></span></li>`).join("")).join("")||"<li>No equipment added yet.</li>"}</ul>
 <fieldset><legend>Add equipment</legend><label>Group<select id="g-grp">${G.map(g=>`<option>${esc(g.title)}</option>`).join("")}<option value="__new">+ New group…</option></select></label><label>New group name (only if you chose "+ New group")<input id="g-new"></label><label>Name (e.g. camera model)<input id="g-name"></label><label>How it is used<textarea id="g-desc" rows="3"></textarea></label><button class="btn" data-a="gsave">Add equipment</button></fieldset>`}
- else{body=`<fieldset><legend>Site settings</legend>${SET.map(([k,l])=>`<label>${l}<input id="s-${k}" value="${esc(D[k])}"></label>`).join("")}${["instagram","astrobin","youtube","facebook"].map(k=>`<label>${k==="astrobin"?"AstroBin":k[0].toUpperCase()+k.slice(1)} link<input id="s-soc-${k}" value="${esc((D.social||{})[k])}"></label>`).join("")}
+ else{body=`<fieldset><legend>Site settings</legend>${SET.map(([k,l])=>`<label>${l}<input id="s-${k}" value="${esc(D[k])}"></label>`).join("")}${["instagram","astrobin","flickr","linkedin","youtube","facebook"].map(k=>`<label>${SN[k]||k[0].toUpperCase()+k.slice(1)} link<input id="s-soc-${k}" value="${esc((D.social||{})[k])}"></label>`).join("")}
 <label class="chk"><input id="s-shopEnabled" type="checkbox"${D.shopEnabled?" checked":""}> Show the shop and cart (off for the portfolio launch)</label>
 <label class="chk"><input id="s-bwHover" type="checkbox"${D.bwHover?" checked":""}> Show photos in black and white until hovered</label>
 <label>Equipment short description (blank line between paragraphs)<textarea id="s-gearIntro" rows="5">${esc((D.gearIntro||[]).join("\n\n"))}</textarea></label>
+<label>Gear page introduction (blank line between paragraphs)<textarea id="s-gearPageIntro" rows="5">${esc((D.gearPageIntro||[]).join("\n\n"))}</textarea></label>
+<label>Contact introduction (blank line between paragraphs)<textarea id="s-contactIntro" rows="5">${esc((D.contactIntro||[]).join("\n\n"))}</textarea></label>
+<label>Contact closing text (blank line between paragraphs)<textarea id="s-workText" rows="5">${esc((D.workText||[]).join("\n\n"))}</textarea></label>
+<label>Enquiry types (one per line)<textarea id="s-enquiryTypes" rows="7">${esc((D.enquiryTypes||[]).join("\n"))}</textarea></label>
 <label>About text (start a heading with ## on its own paragraph)<textarea id="s-about" rows="16">${esc(aboutToText(D.about))}</textarea></label><button class="btn" data-a="sset">Save settings</button></fieldset>`}
  el.innerHTML=`<details${CFG.token?"":" open"}><summary>1. Connect to GitHub (one time)</summary><p>Create a GitHub fine-grained token for this repository only, with "Contents: Read and write". It is stored only in this browser.</p><label>GitHub username<input id="c-owner" value="${esc(CFG.owner)}"></label><label>Repository name<input id="c-repo" value="${esc(CFG.repo)}"></label><label>Branch<input id="c-branch" value="${esc(CFG.branch||"main")}"></label><label>Token<input id="c-token" type="password" autocomplete="off" value="${esc(CFG.token)}"></label><button class="btn" data-a="saveconn">Save connection</button></details>
 <div class="tabs">${tabs.map(([k,l])=>`<button data-a="tab" data-k="${k}"${k===TAB?' aria-current="true"':""}>${l}</button>`).join("")}</div>${body}
@@ -319,20 +394,23 @@ function adminClick(a,t){const k=a.dataset.a,i=+a.dataset.i;
  else if(k==="gsave"){const G=D.gear||(D.gear=[]);let g=val("g-grp");if(g==="__new"){g=val("g-new");if(!g)return note("Type the new group name.")}
   let grp=G.find(x=>x.title===g);if(!grp){grp={title:g,items:[]};G.push(grp)}if(!val("g-name"))return note("Please type the equipment name.");grp.items.push({name:val("g-name"),desc:val("g-desc")});DIRTY=true;say("Equipment added to the draft. Press Publish to apply.")}
  else if(k==="gdel"){const g=D.gear[+a.dataset.g];g.items.splice(i,1);DIRTY=true;say("Removed in the draft. Press Publish to apply.")}
- else if(k==="sset"){SET.forEach(([f])=>{D[f]=val("s-"+f)});D.social={...(D.social||{})};["instagram","astrobin","youtube","facebook"].forEach(s=>D.social[s]=val("s-soc-"+s));
+ else if(k==="sset"){SET.forEach(([f])=>{D[f]=val("s-"+f)});D.social={...(D.social||{})};["instagram","astrobin","flickr","linkedin","youtube","facebook"].forEach(s=>D.social[s]=val("s-soc-"+s));
   D.shopEnabled=document.getElementById("s-shopEnabled").checked;D.bwHover=document.getElementById("s-bwHover").checked;
-  D.gearIntro=val("s-gearIntro").split(/\n{2,}/).map(s=>s.trim()).filter(Boolean);D.about=textToAbout(document.getElementById("s-about").value);DIRTY=true;say("Settings saved in the draft. Press Publish to apply.")}
+  D.gearIntro=val("s-gearIntro").split(/\n{2,}/).map(s=>s.trim()).filter(Boolean);D.contactIntro=val("s-contactIntro").split(/\n{2,}/).map(s=>s.trim()).filter(Boolean);D.workText=val("s-workText").split(/\n{2,}/).map(s=>s.trim()).filter(Boolean);D.enquiryTypes=val("s-enquiryTypes").split("\n").map(s=>s.trim()).filter(Boolean);D.gearPageIntro=val("s-gearPageIntro").split(/\n{2,}/).map(s=>s.trim()).filter(Boolean);D.about=textToAbout(document.getElementById("s-about").value);DIRTY=true;say("Settings saved in the draft. Press Publish to apply.")}
  else if(k==="publish")publish()}
 
 
 function route(keep){let [r0,a]=location.hash.replace(/^#\/?/,"").split("/"),r=r0||"home";if(r==="gallery"||r==="latest")r="portfolio";
- $("#app").innerHTML=(views[r]||views.home)(a);document.title=T;if(!keep)window.scrollTo(0,0);admRender();navCount();
+ $("#app").innerHTML=(views[r]||views.home)(a);document.title=T;if(!keep)window.scrollTo(0,0);if((r==="gear"||r==="contact")&&a){const el=document.getElementById(a);if(el)el.scrollIntoView()}admRender();navCount();
  document.querySelectorAll("#nl a").forEach(x=>x.dataset.r===r?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
  $("#lb").classList.remove("open");$("#gm").classList.remove("open");$("#nl").classList.remove("open");$("#mb").setAttribute("aria-expanded","false")}
 addEventListener("hashchange",()=>route());route();
 const lb=$("#lb");
-document.addEventListener("submit",e=>{if(e.target.id==="cf"&&!S.formAction){e.preventDefault();const f=new FormData(e.target);location.href="mailto:"+S.email+"?subject="+encodeURIComponent("Message from "+f.get("name"))+"&body="+encodeURIComponent(f.get("message")+"\n\n"+f.get("name")+" ("+f.get("email")+")")}});
+document.addEventListener("submit",e=>{if(e.target.id!=="cf"||S.formAction)return;e.preventDefault();const f=new FormData(e.target),m=e.target.querySelector(".fmsg");
+ if(!S.email){m.textContent="Thank you. The form is not connected to an email address yet, so this message was not sent. Please try again soon.";return}
+ location.href="mailto:"+S.email+"?subject="+encodeURIComponent("["+f.get("enquiry")+"] Message from "+f.get("name"))+"&body="+encodeURIComponent(f.get("message")+"\n\n"+f.get("name")+(f.get("organisation")?" / "+f.get("organisation"):"")+"\n"+f.get("email"))});
 document.addEventListener("click",e=>{const t=e.target;
+ const eq=t.closest("[data-enq]");if(eq){const s=$("#enq");if(s)s.value=eq.dataset.enq;const fm=$("#cform");if(fm)fm.scrollIntoView({behavior:"smooth"});return}
  const am=t.closest("[data-a]");if(am&&$("#adm")){adminClick(am,t);return}
  if(t.closest("[data-gm]")){openGear();return}
  if(t===$("#gm")||t.closest(".gmx")){$("#gm").classList.remove("open");return}
@@ -342,9 +420,9 @@ document.addEventListener("click",e=>{const t=e.target;
  const q=t.closest("[data-q]");if(q){const [id,d]=q.dataset.q.split("|");if(d==="x")delete cart[id];else{cart[id]=(cart[id]||0)+ +d;if(cart[id]<=0)delete cart[id]}save();route(true);return}
  if(t.closest("[data-copyorder]")){navigator.clipboard.writeText(order());t.textContent="Copied";return}
  const b=t.closest("button.open");
- if(b){const P=S.photos[+b.dataset.i]||{},sp=[["Camera",P.camera],["Optics",P.optics],["Tracker / mount",P.tracker],["Exposure",P.exposure],["Other equipment",P.equipment],["Location",P.location],["Date",P.date]].filter(x=>x[1]);
+ if(b){const P=S.photos[+b.dataset.i]||{},sp=[["Camera",P.camera],["Optics",P.optics],["Tracker / mount",P.tracker],["Exposure",P.exposure],["Processing",P.processing],["Other equipment",P.equipment],["Location",P.location],["Date",P.date]].filter(x=>x[1]);
   $("img",lb).src=P.src||"";$("img",lb).alt=P.title||"";
-  $("figcaption",lb).innerHTML=`<p class="up">${esc(catName(P.cat))}</p><h3>${esc(P.title)}</h3>${P.info?`<p class="info">${esc(P.info)}</p>`:""}${sp.length?`<dl class="specs">${sp.map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>`:""}${P.details?`<h4 class="up">Exposure story</h4><p>${esc(P.details)}</p>`:""}<p style="margin-top:16px"><a class="more" href="#/gear">View full gear &amp; technical setup →</a></p>${SHOP()&&P.price?`<button class="btn" data-add="p:${esc(P.src)}">Add print to cart · ${money(P.price)}</button>`:""}`;
+  $("figcaption",lb).innerHTML=`<p class="up">${esc(catName(P.cat))}</p><h3>${esc(P.title)}</h3>${P.info?`<p class="info">${esc(P.info)}</p>`:""}${sp.length?`<dl class="specs">${sp.map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>`:""}${P.details?`<h4 class="up">Exposure story</h4><p>${esc(P.details)}</p>`:""}<p style="margin-top:16px"><a class="more" href="#/gear${(S.features||[]).findIndex(f=>f.photo===P.src)>=0?"/gf"+(S.features||[]).findIndex(f=>f.photo===P.src):""}">${(S.features||[]).some(f=>f.photo===P.src)?"See the equipment behind this image":"View full gear &amp; technical setup"} →</a></p>${SHOP()&&P.price?`<button class="btn" data-add="p:${esc(P.src)}">Add print to cart · ${money(P.price)}</button>`:""}`;
   lb.classList.add("open");lb.scrollTop=0;$("button",lb).focus()}
  else if(t===lb||t.closest("#lb>button"))lb.classList.remove("open")});
 addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#gm").classList.contains("open"))$("#gm").classList.remove("open");else lb.classList.remove("open")}});
